@@ -2,7 +2,7 @@
 import { NavLink } from "react-router-dom";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
-import { LayoutDashboard, Users, Package, Clock, File } from "lucide-react";
+import { LayoutDashboard, Users, Package, Clock, File, FileText } from "lucide-react";
 
 export function Sidebar() {
   return (
@@ -63,6 +63,18 @@ export function Sidebar() {
             >
               <File className="h-4 w-4" />
               Gestion documentaire
+            </NavLink>
+            <NavLink
+              to="/payroll"
+              className={({ isActive }) =>
+                cn(
+                  "flex items-center gap-3 rounded-lg px-3 py-2 text-muted-foreground transition-all hover:text-primary",
+                  isActive && "bg-muted text-primary"
+                )
+              }
+            >
+              <FileText className="h-4 w-4" />
+              Paie
             </NavLink>
           </nav>
         </div>

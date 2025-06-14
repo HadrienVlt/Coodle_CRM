@@ -10,6 +10,7 @@ import DashboardPage from "./pages/DashboardPage";
 import ContactsPage from "./pages/ContactsPage";
 import TimeTrackingPage from "./pages/TimeTrackingPage";
 import DocumentManagementPage from "./pages/DocumentManagementPage";
+import PayrollPage from "./pages/PayrollPage";
 
 const queryClient = new QueryClient();
 
@@ -26,6 +27,7 @@ const App = () => (
             <Route path="/contacts" element={<ContactsPage />} />
             <Route path="/time-tracking" element={<TimeTrackingPage />} />
             <Route path="/documents" element={<DocumentManagementPage />} />
+            <Route path="/payroll" element={<PayrollPage />} />
           </Route>
           <Route path="*" element={<NotFound />} />
         </Routes>
