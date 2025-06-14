@@ -1,7 +1,7 @@
 
 import { NavLink } from "react-router-dom";
 import { cn } from "@/lib/utils";
-import { LayoutDashboard, Users, Package, Clock, File, FileText } from "lucide-react";
+import { LayoutDashboard, Users, Package, Clock, File, FileText, Cog } from "lucide-react";
 
 export function Sidebar() {
   return (
@@ -115,6 +115,22 @@ export function Sidebar() {
               Site Web
             </h3>
             {/* Future links here */}
+          </nav>
+        </div>
+        <div className="mt-auto border-t">
+          <nav className="grid items-start px-2 py-4 text-sm font-medium lg:px-4">
+            <NavLink
+              to="/settings"
+              className={({ isActive }) =>
+                cn(
+                  "flex items-center gap-3 rounded-lg px-3 py-2 text-muted-foreground transition-all hover:text-primary",
+                  isActive && "bg-muted text-primary"
+                )
+              }
+            >
+              <Cog className="h-4 w-4" />
+              Paramètres
+            </NavLink>
           </nav>
         </div>
       </div>
