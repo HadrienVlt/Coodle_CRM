@@ -2,7 +2,7 @@
 import { NavLink } from "react-router-dom";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
-import { LayoutDashboard, Users, Package } from "lucide-react";
+import { LayoutDashboard, Users, Package, Clock } from "lucide-react";
 
 export function Sidebar() {
   return (
@@ -39,6 +39,18 @@ export function Sidebar() {
             >
               <Users className="h-4 w-4" />
               Contacts
+            </NavLink>
+            <NavLink
+              to="/time-tracking"
+              className={({ isActive }) =>
+                cn(
+                  "flex items-center gap-3 rounded-lg px-3 py-2 text-muted-foreground transition-all hover:text-primary",
+                  isActive && "bg-muted text-primary"
+                )
+              }
+            >
+              <Clock className="h-4 w-4" />
+              Saisie de temps
             </NavLink>
           </nav>
         </div>
