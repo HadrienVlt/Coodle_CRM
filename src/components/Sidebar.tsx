@@ -1,7 +1,7 @@
 
 import { NavLink } from "react-router-dom";
 import { cn } from "@/lib/utils";
-import { LayoutDashboard, Users, Package, Clock, File, FileText, Cog, Mail, MessageSquare, Megaphone, ArrowRightLeft, Boxes, Factory, ShieldCheck, ShoppingCart, Workflow, Wrench, Globe, Store, MessagesSquare, Newspaper, GraduationCap } from "lucide-react";
+import { LayoutDashboard, Users, Package, Clock, File, FileText, Cog, Mail, MessageSquare, Megaphone, ArrowRightLeft, Boxes, Factory, ShieldCheck, ShoppingCart, Workflow, Wrench, Globe, Store, MessagesSquare, Newspaper, GraduationCap, BookText, Receipt, Sheet, PenLine } from "lucide-react";
 import {
   Accordion,
   AccordionContent,
@@ -178,6 +178,66 @@ export function Sidebar() {
                     >
                       <ArrowRightLeft className="h-4 w-4" />
                       Convertisseur de monnaie
+                    </NavLink>
+                    <NavLink
+                      to="/accounting"
+                      className={({ isActive }) =>
+                        cn(
+                          "flex items-center gap-3 rounded-lg px-3 py-2 text-muted-foreground transition-all hover:text-primary",
+                          isActive && "bg-muted text-primary"
+                        )
+                      }
+                    >
+                      <BookText className="h-4 w-4" />
+                      Comptabilité
+                    </NavLink>
+                    <NavLink
+                      to="/invoicing"
+                      className={({ isActive }) =>
+                        cn(
+                          "flex items-center gap-3 rounded-lg px-3 py-2 text-muted-foreground transition-all hover:text-primary",
+                          isActive && "bg-muted text-primary"
+                        )
+                      }
+                    >
+                      <Receipt className="h-4 w-4" />
+                      Facturation
+                    </NavLink>
+                    <NavLink
+                      to="/expense-reports"
+                      className={({ isActive }) =>
+                        cn(
+                          "flex items-center gap-3 rounded-lg px-3 py-2 text-muted-foreground transition-all hover:text-primary",
+                          isActive && "bg-muted text-primary"
+                        )
+                      }
+                    >
+                      <FileText className="h-4 w-4" />
+                      Notes de frais
+                    </NavLink>
+                    <NavLink
+                      to="/spreadsheet"
+                      className={({ isActive }) =>
+                        cn(
+                          "flex items-center gap-3 rounded-lg px-3 py-2 text-muted-foreground transition-all hover:text-primary",
+                          isActive && "bg-muted text-primary"
+                        )
+                      }
+                    >
+                      <Sheet className="h-4 w-4" />
+                      Feuille de Calcul
+                    </NavLink>
+                    <NavLink
+                      to="/signature"
+                      className={({ isActive }) =>
+                        cn(
+                          "flex items-center gap-3 rounded-lg px-3 py-2 text-muted-foreground transition-all hover:text-primary",
+                          isActive && "bg-muted text-primary"
+                        )
+                      }
+                    >
+                      <PenLine className="h-4 w-4" />
+                      Signature
                     </NavLink>
                   </div>
                 </AccordionContent>

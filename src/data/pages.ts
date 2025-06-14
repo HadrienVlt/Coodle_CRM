@@ -1,3 +1,4 @@
+
 import { Page } from "@/types";
 
 export const pages: Page[] = [
@@ -12,6 +13,11 @@ export const pages: Page[] = [
   { name: "SMS Marketing", path: "/sms-marketing", keywords: ["campagnes sms", "messages texte"], description: "Créez et envoyez des campagnes SMS." },
   { name: "Campagnes", path: "/campaigns", keywords: ["marketing", "publicité"], description: "Gérez toutes vos campagnes marketing." },
   { name: "Convertisseur de devises", path: "/currency-converter", keywords: ["taux de change", "argent"], description: "Convertissez entre différentes devises." },
+  { name: "Comptabilité", path: "/accounting", keywords: ["comptabilité", "finance", "général"], description: "Gérez votre comptabilité." },
+  { name: "Facturation", path: "/invoicing", keywords: ["factures", "clients", "paiements"], description: "Créez et envoyez des factures." },
+  { name: "Notes de frais", path: "/expense-reports", keywords: ["dépenses", "remboursements"], description: "Gérez les notes de frais." },
+  { name: "Feuille de Calcul", path: "/spreadsheet", keywords: ["calculs", "tableur"], description: "Utilisez un tableur intégré." },
+  { name: "Signature", path: "/signature", keywords: ["signature électronique", "documents"], description: "Signez des documents électroniquement." },
   { name: "Inventaires", path: "/inventory", keywords: ["stocks", "produits"], description: "Gérez vos niveaux de stock et vos produits." },
   { name: "Achats", path: "/purchases", keywords: ["fournisseurs", "commandes"], description: "Gérez vos processus d'achat." },
   { name: "Maintenance", path: "/maintenance", keywords: ["équipement", "réparations"], description: "Planifiez et suivez les opérations de maintenance." },
