@@ -1,7 +1,6 @@
 
 import { NavLink } from "react-router-dom";
 import { cn } from "@/lib/utils";
-import { Button } from "@/components/ui/button";
 import { LayoutDashboard, Users, Package, Clock, File, FileText } from "lucide-react";
 
 export function Sidebar() {
@@ -14,7 +13,7 @@ export function Sidebar() {
             <span className="">CRM Inc</span>
           </NavLink>
         </div>
-        <div className="flex-1">
+        <div className="flex-1 overflow-auto">
           <nav className="grid items-start px-2 text-sm font-medium lg:px-4">
             <NavLink
               to="/dashboard"
@@ -28,18 +27,10 @@ export function Sidebar() {
               <LayoutDashboard className="h-4 w-4" />
               Dashboard
             </NavLink>
-            <NavLink
-              to="/contacts"
-              className={({ isActive }) =>
-                cn(
-                  "flex items-center gap-3 rounded-lg px-3 py-2 text-muted-foreground transition-all hover:text-primary",
-                  isActive && "bg-muted text-primary"
-                )
-              }
-            >
-              <Users className="h-4 w-4" />
-              Contacts
-            </NavLink>
+
+            <h3 className="mt-4 px-3 text-xs font-semibold text-muted-foreground uppercase tracking-wider">
+              Ressource humaine
+            </h3>
             <NavLink
               to="/time-tracking"
               className={({ isActive }) =>
@@ -76,6 +67,42 @@ export function Sidebar() {
               <FileText className="h-4 w-4" />
               Paie
             </NavLink>
+            
+            <h3 className="mt-4 px-3 text-xs font-semibold text-muted-foreground uppercase tracking-wider">
+              Ventes
+            </h3>
+            <NavLink
+              to="/contacts"
+              className={({ isActive }) =>
+                cn(
+                  "flex items-center gap-3 rounded-lg px-3 py-2 text-muted-foreground transition-all hover:text-primary",
+                  isActive && "bg-muted text-primary"
+                )
+              }
+            >
+              <Users className="h-4 w-4" />
+              Contacts
+            </NavLink>
+
+            <h3 className="mt-4 px-3 text-xs font-semibold text-muted-foreground uppercase tracking-wider">
+              Marketing
+            </h3>
+            {/* Future links here */}
+            
+            <h3 className="mt-4 px-3 text-xs font-semibold text-muted-foreground uppercase tracking-wider">
+              Finance
+            </h3>
+            {/* Future links here */}
+
+            <h3 className="mt-4 px-3 text-xs font-semibold text-muted-foreground uppercase tracking-wider">
+              Supply chain
+            </h3>
+            {/* Future links here */}
+
+            <h3 className="mt-4 px-3 text-xs font-semibold text-muted-foreground uppercase tracking-wider">
+              Site Web
+            </h3>
+            {/* Future links here */}
           </nav>
         </div>
       </div>
