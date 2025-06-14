@@ -13,6 +13,8 @@ import DocumentManagementPage from "./pages/DocumentManagementPage";
 import PayrollPage from "./pages/PayrollPage";
 import UsersPage from "./pages/UsersPage";
 import SettingsPage from "./pages/SettingsPage";
+import EmailMarketingPage from "./pages/EmailMarketingPage";
+import SmsMarketingPage from "./pages/SmsMarketingPage";
 
 const queryClient = new QueryClient();
 
@@ -32,6 +34,8 @@ const App = () => (
             <Route path="/payroll" element={<PayrollPage />} />
             <Route path="/users" element={<UsersPage />} />
             <Route path="/settings" element={<SettingsPage />} />
+            <Route path="/email-marketing" element={<EmailMarketingPage />} />
+            <Route path="/sms-marketing" element={<SmsMarketingPage />} />
           </Route>
           <Route path="*" element={<NotFound />} />
         </Routes>

@@ -1,7 +1,6 @@
-
 import { NavLink } from "react-router-dom";
 import { cn } from "@/lib/utils";
-import { LayoutDashboard, Users, Package, Clock, File, FileText, Cog } from "lucide-react";
+import { LayoutDashboard, Users, Package, Clock, File, FileText, Cog, Mail, MessageSquare } from "lucide-react";
 
 export function Sidebar() {
   return (
@@ -99,7 +98,30 @@ export function Sidebar() {
             <h3 className="mt-4 px-3 text-xs font-semibold text-muted-foreground uppercase tracking-wider">
               Marketing
             </h3>
-            {/* Future links here */}
+            <NavLink
+              to="/email-marketing"
+              className={({ isActive }) =>
+                cn(
+                  "flex items-center gap-3 rounded-lg px-3 py-2 text-muted-foreground transition-all hover:text-primary",
+                  isActive && "bg-muted text-primary"
+                )
+              }
+            >
+              <Mail className="h-4 w-4" />
+              E-mail marketing
+            </NavLink>
+            <NavLink
+              to="/sms-marketing"
+              className={({ isActive }) =>
+                cn(
+                  "flex items-center gap-3 rounded-lg px-3 py-2 text-muted-foreground transition-all hover:text-primary",
+                  isActive && "bg-muted text-primary"
+                )
+              }
+            >
+              <MessageSquare className="h-4 w-4" />
+              SMS marketing
+            </NavLink>
             
             <h3 className="mt-4 px-3 text-xs font-semibold text-muted-foreground uppercase tracking-wider">
               Finance
