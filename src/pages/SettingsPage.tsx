@@ -15,7 +15,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { Clock, Currency } from "lucide-react";
+import { Calendar, Clock, Currency } from "lucide-react";
 
 export default function SettingsPage() {
   return (
@@ -105,6 +105,45 @@ export default function SettingsPage() {
                 <SelectContent>
                   <SelectItem value="24h">Format 24 heures</SelectItem>
                   <SelectItem value="12h">Format 12 heures (AM/PM)</SelectItem>
+                </SelectContent>
+              </Select>
+            </div>
+          </form>
+        </CardContent>
+        <CardFooter className="flex justify-end border-t p-6">
+          <Button>Enregistrer</Button>
+        </CardFooter>
+      </Card>
+
+      <Card className="mt-6">
+        <CardHeader>
+          <CardTitle className="flex items-center gap-2">
+            <Calendar className="h-5 w-5" />
+            Format de la date
+          </CardTitle>
+          <CardDescription>
+            Choisissez le format de date que vous souhaitez utiliser dans
+            l'application.
+          </CardDescription>
+        </CardHeader>
+        <CardContent>
+          <form>
+            <div className="grid w-full max-w-sm items-center gap-1.5">
+              <Select defaultValue="dd/mm/yyyy">
+                <SelectTrigger>
+                  <SelectValue placeholder="Sélectionnez un format" />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="dd/mm/yyyy">
+                    JJ/MM/AAAA (ex: 14/06/2025)
+                  </SelectItem>
+                  <SelectItem value="mm/dd/yyyy">
+                    MM/JJ/AAAA (ex: 06/14/2025)
+                  </SelectItem>
+                  <SelectItem value="yyyy-mm-dd">
+                    AAAA-MM-JJ (ex: 2025-06-14)
+                  </SelectItem>
+                  <SelectItem value="d mmmm yyyy">14 juin 2025</SelectItem>
                 </SelectContent>
               </Select>
             </div>
