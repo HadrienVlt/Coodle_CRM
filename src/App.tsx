@@ -15,6 +15,7 @@ import UsersPage from "./pages/UsersPage";
 import SettingsPage from "./pages/SettingsPage";
 import EmailMarketingPage from "./pages/EmailMarketingPage";
 import SmsMarketingPage from "./pages/SmsMarketingPage";
+import CampaignsPage from "./pages/CampaignsPage";
 
 const queryClient = new QueryClient();
 
@@ -36,6 +37,7 @@ const App = () => (
             <Route path="/settings" element={<SettingsPage />} />
             <Route path="/email-marketing" element={<EmailMarketingPage />} />
             <Route path="/sms-marketing" element={<SmsMarketingPage />} />
+            <Route path="/campaigns" element={<CampaignsPage />} />
           </Route>
           <Route path="*" element={<NotFound />} />
         </Routes>
