@@ -28,6 +28,7 @@ import EcommercePage from "./pages/EcommercePage";
 import ForumPage from "./pages/ForumPage";
 import BlogPage from "./pages/BlogPage";
 import ElearningPage from "./pages/ElearningPage";
+import SearchPage from "./pages/SearchPage";
 
 const queryClient = new QueryClient();
 
@@ -62,6 +63,7 @@ const App = () => (
             <Route path="/forum" element={<ForumPage />} />
             <Route path="/blog" element={<BlogPage />} />
             <Route path="/elearning" element={<ElearningPage />} />
+            <Route path="/search" element={<SearchPage />} />
           </Route>
           <Route path="*" element={<NotFound />} />
         </Routes>
