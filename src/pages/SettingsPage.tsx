@@ -15,6 +15,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
+import { Clock, Currency } from "lucide-react";
 
 export default function SettingsPage() {
   return (
@@ -43,6 +44,67 @@ export default function SettingsPage() {
                   <SelectItem value="de">Deutsch (Allemand)</SelectItem>
                   <SelectItem value="it">Italiano (Italien)</SelectItem>
                   <SelectItem value="pt">Português (Portugais)</SelectItem>
+                </SelectContent>
+              </Select>
+            </div>
+          </form>
+        </CardContent>
+        <CardFooter className="flex justify-end border-t p-6">
+          <Button>Enregistrer</Button>
+        </CardFooter>
+      </Card>
+
+      <Card className="mt-6">
+        <CardHeader>
+          <CardTitle className="flex items-center gap-2">
+            <Currency className="h-5 w-5" />
+            Monnaie
+          </CardTitle>
+          <CardDescription>
+            Sélectionnez la devise que vous souhaitez utiliser dans l'application.
+          </CardDescription>
+        </CardHeader>
+        <CardContent>
+          <form>
+            <div className="grid w-full max-w-sm items-center gap-1.5">
+              <Select defaultValue="eur">
+                <SelectTrigger>
+                  <SelectValue placeholder="Sélectionnez une devise" />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="eur">Euro (€)</SelectItem>
+                  <SelectItem value="usd">Dollar américain ($)</SelectItem>
+                  <SelectItem value="gbp">Livre sterling (£)</SelectItem>
+                </SelectContent>
+              </Select>
+            </div>
+          </form>
+        </CardContent>
+        <CardFooter className="flex justify-end border-t p-6">
+          <Button>Enregistrer</Button>
+        </CardFooter>
+      </Card>
+
+      <Card className="mt-6">
+        <CardHeader>
+          <CardTitle className="flex items-center gap-2">
+            <Clock className="h-5 w-5" />
+            Format de l'heure
+          </CardTitle>
+          <CardDescription>
+            Choisissez le format d'heure que vous souhaitez utiliser.
+          </CardDescription>
+        </CardHeader>
+        <CardContent>
+          <form>
+            <div className="grid w-full max-w-sm items-center gap-1.5">
+              <Select defaultValue="24h">
+                <SelectTrigger>
+                  <SelectValue placeholder="Sélectionnez un format" />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="24h">Format 24 heures</SelectItem>
+                  <SelectItem value="12h">Format 12 heures (AM/PM)</SelectItem>
                 </SelectContent>
               </Select>
             </div>
