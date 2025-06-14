@@ -1,4 +1,3 @@
-
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import {
@@ -11,7 +10,6 @@ import {
 import { ContactsTable } from "@/components/ContactsTable";
 import { PlusCircle } from "lucide-react";
 import { Contact } from "@/types";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 
 const contacts: Contact[] = [
   {
@@ -84,16 +82,6 @@ export default function ContactsPage() {
        <div className="flex items-center justify-between">
         <h1 className="text-2xl font-bold tracking-tight">Contacts</h1>
         <div className="flex items-center gap-2">
-          <Select value={genderFilter} onValueChange={setGenderFilter}>
-            <SelectTrigger className="w-[180px]">
-              <SelectValue placeholder="Filtrer par genre" />
-            </SelectTrigger>
-            <SelectContent>
-              <SelectItem value="all">Tous les genres</SelectItem>
-              <SelectItem value="Homme">Homme</SelectItem>
-              <SelectItem value="Femme">Femme</SelectItem>
-            </SelectContent>
-          </Select>
           <Button>
             <PlusCircle className="mr-2 h-4 w-4" /> Add Contact
           </Button>
@@ -105,7 +93,11 @@ export default function ContactsPage() {
           <CardDescription>Manage your contacts here.</CardDescription>
         </CardHeader>
         <CardContent>
-          <ContactsTable contacts={filteredContacts} />
+          <ContactsTable
+            contacts={filteredContacts}
+            genderFilter={genderFilter}
+            onGenderFilterChange={setGenderFilter}
+          />
         </CardContent>
       </Card>
     </div>
