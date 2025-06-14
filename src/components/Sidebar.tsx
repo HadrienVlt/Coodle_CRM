@@ -1,3 +1,4 @@
+
 import { NavLink } from "react-router-dom";
 import { cn } from "@/lib/utils";
 import { LayoutDashboard, Users, Package, Clock, File, FileText, Cog, Mail, MessageSquare, Megaphone, ArrowRightLeft } from "lucide-react";
@@ -9,7 +10,7 @@ export function Sidebar() {
         <div className="flex h-14 items-center border-b px-4 lg:h-[60px] lg:px-6">
           <NavLink to="/" className="flex items-center gap-2 font-semibold">
             <Package className="h-6 w-6" />
-            <span className="">CRM Inc</span>
+            <span className="">Coodle</span>
           </NavLink>
         </div>
         <div className="flex-1 overflow-auto">
