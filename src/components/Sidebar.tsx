@@ -11,7 +11,7 @@ import {
 
 export function Sidebar() {
   return (
-    <div className="hidden h-full border-r bg-muted/40 md:block">
+    <div className="hidden md:block fixed top-0 left-0 z-10 h-screen w-[220px] lg:w-[280px] border-r bg-muted/40">
       <div className="flex h-full max-h-screen flex-col gap-2">
         <div className="flex h-14 items-center border-b px-4 lg:h-[60px] lg:px-6">
           <NavLink to="/" className="flex items-center gap-2 font-semibold">
