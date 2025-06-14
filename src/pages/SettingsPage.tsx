@@ -6,6 +6,13 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
 
 export default function SettingsPage() {
   return (
@@ -15,15 +22,29 @@ export default function SettingsPage() {
       </div>
       <Card className="mt-6">
         <CardHeader>
-          <CardTitle>Gérez vos paramètres</CardTitle>
+          <CardTitle>Langue</CardTitle>
           <CardDescription>
-            Bientôt, vous pourrez gérer les paramètres de votre application ici.
+            Sélectionnez la langue que vous souhaitez utiliser dans l'application.
           </CardDescription>
         </CardHeader>
         <CardContent>
-          <div className="flex items-center justify-center h-64 border-2 border-dashed rounded-lg">
-            <p className="text-muted-foreground">La page des paramètres est en cours de développement.</p>
-          </div>
+          <form>
+            <div className="grid w-full max-w-sm items-center gap-1.5">
+              <Select defaultValue="fr">
+                <SelectTrigger>
+                  <SelectValue placeholder="Sélectionnez une langue" />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="fr">Français</SelectItem>
+                  <SelectItem value="en">English (Anglais)</SelectItem>
+                  <SelectItem value="es">Español (Espagnol)</SelectItem>
+                  <SelectItem value="de">Deutsch (Allemand)</SelectItem>
+                  <SelectItem value="it">Italiano (Italien)</SelectItem>
+                  <SelectItem value="pt">Português (Portugais)</SelectItem>
+                </SelectContent>
+              </Select>
+            </div>
+          </form>
         </CardContent>
       </Card>
     </div>
