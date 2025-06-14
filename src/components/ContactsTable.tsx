@@ -14,7 +14,9 @@ import { Contact } from "@/types";
 const contacts: Contact[] = [
   {
     id: "1",
-    name: "Alice Johnson",
+    firstName: "Alice",
+    lastName: "Johnson",
+    phone: "202-555-0181",
     avatar: "https://i.pravatar.cc/40?u=a",
     email: "alice.j@example.com",
     company: "Innovate Inc.",
@@ -22,7 +24,9 @@ const contacts: Contact[] = [
   },
   {
     id: "2",
-    name: "Bob Williams",
+    firstName: "Bob",
+    lastName: "Williams",
+    phone: "202-555-0192",
     avatar: "https://i.pravatar.cc/40?u=b",
     email: "bob.w@example.com",
     company: "Tech Solutions",
@@ -30,7 +34,9 @@ const contacts: Contact[] = [
   },
   {
     id: "3",
-    name: "Charlie Brown",
+    firstName: "Charlie",
+    lastName: "Brown",
+    phone: "202-555-0147",
     avatar: "https://i.pravatar.cc/40?u=c",
     email: "charlie.b@example.com",
     company: "Creative Minds",
@@ -38,7 +44,9 @@ const contacts: Contact[] = [
   },
   {
     id: "4",
-    name: "Diana Miller",
+    firstName: "Diana",
+    lastName: "Miller",
+    phone: "202-555-0168",
     avatar: "https://i.pravatar.cc/40?u=d",
     email: "diana.m@example.com",
     company: "Data Systems",
@@ -46,7 +54,9 @@ const contacts: Contact[] = [
   },
   {
     id: "5",
-    name: "Ethan Davis",
+    firstName: "Ethan",
+    lastName: "Davis",
+    phone: "202-555-0121",
     avatar: "https://i.pravatar.cc/40?u=e",
     email: "ethan.d@example.com",
     company: "Future Forward",
@@ -67,6 +77,7 @@ export function ContactsTable() {
         <TableRow>
           <TableHead>Name</TableHead>
           <TableHead>Company</TableHead>
+          <TableHead>Phone</TableHead>
           <TableHead>Status</TableHead>
         </TableRow>
       </TableHeader>
@@ -77,15 +88,23 @@ export function ContactsTable() {
               <div className="flex items-center gap-3">
                 <Avatar>
                   <AvatarImage src={contact.avatar} />
-                  <AvatarFallback>{contact.name.charAt(0)}</AvatarFallback>
+                  <AvatarFallback>
+                    {contact.firstName.charAt(0)}
+                    {contact.lastName.charAt(0)}
+                  </AvatarFallback>
                 </Avatar>
                 <div>
-                  <div className="font-medium">{contact.name}</div>
-                  <div className="text-sm text-muted-foreground">{contact.email}</div>
+                  <div className="font-medium">
+                    {contact.firstName} {contact.lastName}
+                  </div>
+                  <div className="text-sm text-muted-foreground">
+                    {contact.email}
+                  </div>
                 </div>
               </div>
             </TableCell>
             <TableCell>{contact.company}</TableCell>
+            <TableCell>{contact.phone}</TableCell>
             <TableCell>
               <Badge variant="outline" className={statusStyles[contact.status]}>
                 {contact.status}

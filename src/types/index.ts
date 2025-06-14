@@ -1,7 +1,9 @@
 
 export type Contact = {
   id: string;
-  name: string;
+  firstName: string;
+  lastName: string;
+  phone: string;
   avatar: string;
   email: string;
   company: string;
