@@ -14,7 +14,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { Calendar, Clock, Currency, Plug } from "lucide-react";
+import { Calendar, Clock, Currency, FileDown, FileUp } from "lucide-react";
 import { currencies } from "@/lib/currencies";
 
 export default function SettingsPage() {
@@ -159,11 +159,11 @@ export default function SettingsPage() {
       <Card className="mt-6">
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
-            <Plug className="h-5 w-5" />
-            Connecteur
+            <FileUp className="h-5 w-5" />
+            Import de données
           </CardTitle>
           <CardDescription>
-            Sélectionnez le connecteur à utiliser pour l'importation de données.
+            Sélectionner le format souhaité.
           </CardDescription>
         </CardHeader>
         <CardContent>
@@ -171,7 +171,38 @@ export default function SettingsPage() {
             <div className="grid w-full max-w-sm items-center gap-1.5">
               <Select defaultValue="csv">
                 <SelectTrigger>
-                  <SelectValue placeholder="Sélectionnez un connecteur" />
+                  <SelectValue placeholder="Sélectionnez un format" />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="csv">Fichiers CSV</SelectItem>
+                  <SelectItem value="excel">Fichiers Excel</SelectItem>
+                  <SelectItem value="sheets">Google Sheets</SelectItem>
+                </SelectContent>
+              </Select>
+            </div>
+          </form>
+        </CardContent>
+        <CardFooter className="flex justify-end border-t p-6">
+          <Button>Enregistrer</Button>
+        </CardFooter>
+      </Card>
+
+      <Card className="mt-6">
+        <CardHeader>
+          <CardTitle className="flex items-center gap-2">
+            <FileDown className="h-5 w-5" />
+            Export de données
+          </CardTitle>
+          <CardDescription>
+            Sélectionner le format souhaité.
+          </CardDescription>
+        </CardHeader>
+        <CardContent>
+          <form>
+            <div className="grid w-full max-w-sm items-center gap-1.5">
+              <Select defaultValue="csv">
+                <SelectTrigger>
+                  <SelectValue placeholder="Sélectionnez un format" />
                 </SelectTrigger>
                 <SelectContent>
                   <SelectItem value="csv">Fichiers CSV</SelectItem>
