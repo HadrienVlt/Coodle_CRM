@@ -11,7 +11,7 @@ import { DollarSign, Users, CreditCard, Activity } from "lucide-react";
 export default function DashboardPage() {
   return (
     <div>
-      <h1 className="text-2xl font-bold tracking-tight">Dashboard</h1>
+      <h1 className="text-2xl font-bold tracking-tight">Tableau de bord</h1>
       <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4 mt-6">
         <Card>
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">

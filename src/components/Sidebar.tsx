@@ -1,3 +1,4 @@
+
 import { NavLink } from "react-router-dom";
 import { cn } from "@/lib/utils";
 import { LayoutDashboard, Users, Package, Clock, File, FileText, Cog, Mail, MessageSquare, Megaphone, ArrowRightLeft, Boxes, Factory, ShieldCheck, ShoppingCart, Workflow, Wrench, Globe, Store, MessagesSquare, Newspaper, GraduationCap } from "lucide-react";
@@ -30,7 +31,7 @@ export function Sidebar() {
               }
             >
               <LayoutDashboard className="h-4 w-4" />
-              Dashboard
+              Tableau de bord
             </NavLink>
 
             <Accordion type="multiple" className="w-full">

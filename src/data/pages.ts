@@ -1,13 +1,7 @@
-
-export type Page = {
-  name: string;
-  path: string;
-  keywords: string[];
-  description: string;
-};
+import { Page } from "@/types";
 
 export const pages: Page[] = [
-  { name: "Dashboard", path: "/dashboard", keywords: ["accueil", "principal", "tableau de bord"], description: "Vue d'ensemble de votre activité." },
+  { name: "Tableau de bord", path: "/dashboard", keywords: ["accueil", "principal", "tableau de bord"], description: "Vue d'ensemble de votre activité." },
   { name: "Contacts", path: "/contacts", keywords: ["clients", "prospects", "carnet d'adresses"], description: "Gérez vos contacts et clients." },
   { name: "Suivi du temps", path: "/time-tracking", keywords: ["feuilles de temps", "horaires"], description: "Suivez le temps de travail de vos employés." },
   { name: "Documents", path: "/documents", keywords: ["fichiers", "stockage"], description: "Gérez vos documents d'entreprise." },
