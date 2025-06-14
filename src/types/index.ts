@@ -1,4 +1,11 @@
 
+export type Page = {
+  name: string;
+  path: string;
+  keywords: string[];
+  description: string;
+};
+
 export type Contact = {
   id: string;
   firstName: string;
