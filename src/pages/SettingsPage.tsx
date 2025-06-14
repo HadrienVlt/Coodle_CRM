@@ -14,7 +14,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { Calendar, Clock, Currency } from "lucide-react";
+import { Calendar, Clock, Currency, Plug } from "lucide-react";
 import { currencies } from "@/lib/currencies";
 
 export default function SettingsPage() {
@@ -146,6 +146,37 @@ export default function SettingsPage() {
                     AAAA-MM-JJ (ex: 2025-06-14)
                   </SelectItem>
                   <SelectItem value="d mmmm yyyy">14 juin 2025</SelectItem>
+                </SelectContent>
+              </Select>
+            </div>
+          </form>
+        </CardContent>
+        <CardFooter className="flex justify-end border-t p-6">
+          <Button>Enregistrer</Button>
+        </CardFooter>
+      </Card>
+
+      <Card className="mt-6">
+        <CardHeader>
+          <CardTitle className="flex items-center gap-2">
+            <Plug className="h-5 w-5" />
+            Connecteur
+          </CardTitle>
+          <CardDescription>
+            Sélectionnez le connecteur à utiliser pour l'importation de données.
+          </CardDescription>
+        </CardHeader>
+        <CardContent>
+          <form>
+            <div className="grid w-full max-w-sm items-center gap-1.5">
+              <Select defaultValue="csv">
+                <SelectTrigger>
+                  <SelectValue placeholder="Sélectionnez un connecteur" />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="csv">Fichiers CSV</SelectItem>
+                  <SelectItem value="excel">Fichiers Excel</SelectItem>
+                  <SelectItem value="sheets">Google Sheets</SelectItem>
                 </SelectContent>
               </Select>
             </div>
