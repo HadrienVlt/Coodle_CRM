@@ -8,6 +8,7 @@ export type Contact = {
   email: string;
   company: string;
   status: 'active' | 'archived' | 'new';
+  gender: 'Homme' | 'Femme';
 };
 
 export type User = {
@@ -18,4 +19,5 @@ export type User = {
   email: string;
   phone: string;
   role: string;
+  gender: 'Homme' | 'Femme';
 };

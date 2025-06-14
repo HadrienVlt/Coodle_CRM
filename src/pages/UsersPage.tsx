@@ -1,4 +1,5 @@
 
+import { useState } from "react";
 import {
   Card,
   CardContent,
@@ -16,6 +17,7 @@ import {
 } from "@/components/ui/table";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { User } from "@/types";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 
 const users: User[] = [
   {
@@ -26,6 +28,7 @@ const users: User[] = [
     email: "jean.dupont@example.com",
     phone: "01 23 45 67 89",
     role: "Admin",
+    gender: "Homme",
   },
   {
     id: "2",
@@ -35,6 +38,7 @@ const users: User[] = [
     email: "marie.curie@example.com",
     phone: "09 87 65 43 21",
     role: "Développeur",
+    gender: "Femme",
   },
   {
     id: "3",
@@ -44,6 +48,7 @@ const users: User[] = [
     email: "pierre.martin@example.com",
     phone: "06 12 34 56 78",
     role: "Designer",
+    gender: "Homme",
   },
   {
     id: "4",
@@ -53,16 +58,34 @@ const users: User[] = [
     email: "sophie.lefebvre@example.com",
     phone: "07 12 34 56 78",
     role: "Chef de projet",
+    gender: "Femme",
   },
 ];
 
 export default function UsersPage() {
+  const [genderFilter, setGenderFilter] = useState("all");
+
+  const filteredUsers = users.filter(user => {
+    if (genderFilter === "all") return true;
+    return user.gender === genderFilter;
+  });
+
   return (
     <div>
       <div className="flex items-center justify-between">
         <h1 className="text-2xl font-bold tracking-tight">
           Gestion des utilisateurs
         </h1>
+        <Select value={genderFilter} onValueChange={setGenderFilter}>
+          <SelectTrigger className="w-[180px]">
+            <SelectValue placeholder="Filtrer par genre" />
+          </SelectTrigger>
+          <SelectContent>
+            <SelectItem value="all">Tous les genres</SelectItem>
+            <SelectItem value="Homme">Homme</SelectItem>
+            <SelectItem value="Femme">Femme</SelectItem>
+          </SelectContent>
+        </Select>
       </div>
       <Card className="mt-6">
         <CardHeader>
@@ -78,10 +101,11 @@ export default function UsersPage() {
                 <TableHead>Utilisateur</TableHead>
                 <TableHead>Téléphone</TableHead>
                 <TableHead>Poste</TableHead>
+                <TableHead>Genre</TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>
-              {users.map((user) => (
+              {filteredUsers.map((user) => (
                 <TableRow key={user.id}>
                   <TableCell>
                     <div className="flex items-center gap-3">
@@ -104,6 +128,7 @@ export default function UsersPage() {
                   </TableCell>
                   <TableCell>{user.phone}</TableCell>
                   <TableCell>{user.role}</TableCell>
+                  <TableCell>{user.gender}</TableCell>
                 </TableRow>
               ))}
             </TableBody>
