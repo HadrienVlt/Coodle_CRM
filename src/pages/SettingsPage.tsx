@@ -1,4 +1,3 @@
-
 import { Button } from "@/components/ui/button";
 import {
   Card,
@@ -16,6 +15,7 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { Calendar, Clock, Currency } from "lucide-react";
+import { currencies } from "@/lib/currencies";
 
 export default function SettingsPage() {
   return (
@@ -72,9 +72,11 @@ export default function SettingsPage() {
                   <SelectValue placeholder="Sélectionnez une devise" />
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="eur">Euro (€)</SelectItem>
-                  <SelectItem value="usd">Dollar américain ($)</SelectItem>
-                  <SelectItem value="gbp">Livre sterling (£)</SelectItem>
+                  {currencies.map((currency) => (
+                    <SelectItem key={currency.code} value={currency.code}>
+                      {currency.name}
+                    </SelectItem>
+                  ))}
                 </SelectContent>
               </Select>
             </div>
