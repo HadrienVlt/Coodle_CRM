@@ -16,6 +16,7 @@ import SettingsPage from "./pages/SettingsPage";
 import EmailMarketingPage from "./pages/EmailMarketingPage";
 import SmsMarketingPage from "./pages/SmsMarketingPage";
 import CampaignsPage from "./pages/CampaignsPage";
+import CurrencyConverterPage from "./pages/CurrencyConverterPage";
 
 const queryClient = new QueryClient();
 
@@ -38,6 +39,7 @@ const App = () => (
             <Route path="/email-marketing" element={<EmailMarketingPage />} />
             <Route path="/sms-marketing" element={<SmsMarketingPage />} />
             <Route path="/campaigns" element={<CampaignsPage />} />
+            <Route path="/currency-converter" element={<CurrencyConverterPage />} />
           </Route>
           <Route path="*" element={<NotFound />} />
         </Routes>
