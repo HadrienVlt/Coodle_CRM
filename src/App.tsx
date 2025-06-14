@@ -17,6 +17,12 @@ import EmailMarketingPage from "./pages/EmailMarketingPage";
 import SmsMarketingPage from "./pages/SmsMarketingPage";
 import CampaignsPage from "./pages/CampaignsPage";
 import CurrencyConverterPage from "./pages/CurrencyConverterPage";
+import InventoryPage from "./pages/InventoryPage";
+import PurchasesPage from "./pages/PurchasesPage";
+import MaintenancePage from "./pages/MaintenancePage";
+import ManufacturingPage from "./pages/ManufacturingPage";
+import PLMPage from "./pages/PLMPage";
+import QualityPage from "./pages/QualityPage";
 
 const queryClient = new QueryClient();
 
@@ -40,6 +46,12 @@ const App = () => (
             <Route path="/sms-marketing" element={<SmsMarketingPage />} />
             <Route path="/campaigns" element={<CampaignsPage />} />
             <Route path="/currency-converter" element={<CurrencyConverterPage />} />
+            <Route path="/inventory" element={<InventoryPage />} />
+            <Route path="/purchases" element={<PurchasesPage />} />
+            <Route path="/maintenance" element={<MaintenancePage />} />
+            <Route path="/manufacturing" element={<ManufacturingPage />} />
+            <Route path="/plm" element={<PLMPage />} />
+            <Route path="/quality" element={<QualityPage />} />
           </Route>
           <Route path="*" element={<NotFound />} />
         </Routes>

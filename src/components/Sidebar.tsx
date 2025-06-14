@@ -1,7 +1,7 @@
 
 import { NavLink } from "react-router-dom";
 import { cn } from "@/lib/utils";
-import { LayoutDashboard, Users, Package, Clock, File, FileText, Cog, Mail, MessageSquare, Megaphone, ArrowRightLeft } from "lucide-react";
+import { LayoutDashboard, Users, Package, Clock, File, FileText, Cog, Mail, MessageSquare, Megaphone, ArrowRightLeft, Boxes, Factory, ShieldCheck, ShoppingCart, Workflow, Wrench } from "lucide-react";
 
 export function Sidebar() {
   return (
@@ -155,7 +155,79 @@ export function Sidebar() {
             <h3 className="mt-4 px-3 text-xs font-semibold text-muted-foreground uppercase tracking-wider">
               Supply chain
             </h3>
-            {/* Future links here */}
+            <NavLink
+              to="/inventory"
+              className={({ isActive }) =>
+                cn(
+                  "flex items-center gap-3 rounded-lg px-3 py-2 text-muted-foreground transition-all hover:text-primary",
+                  isActive && "bg-muted text-primary"
+                )
+              }
+            >
+              <Boxes className="h-4 w-4" />
+              Inventaires
+            </NavLink>
+            <NavLink
+              to="/purchases"
+              className={({ isActive }) =>
+                cn(
+                  "flex items-center gap-3 rounded-lg px-3 py-2 text-muted-foreground transition-all hover:text-primary",
+                  isActive && "bg-muted text-primary"
+                )
+              }
+            >
+              <ShoppingCart className="h-4 w-4" />
+              Achats
+            </NavLink>
+            <NavLink
+              to="/maintenance"
+              className={({ isActive }) =>
+                cn(
+                  "flex items-center gap-3 rounded-lg px-3 py-2 text-muted-foreground transition-all hover:text-primary",
+                  isActive && "bg-muted text-primary"
+                )
+              }
+            >
+              <Wrench className="h-4 w-4" />
+              Maintenance
+            </NavLink>
+            <NavLink
+              to="/manufacturing"
+              className={({ isActive }) =>
+                cn(
+                  "flex items-center gap-3 rounded-lg px-3 py-2 text-muted-foreground transition-all hover:text-primary",
+                  isActive && "bg-muted text-primary"
+                )
+              }
+            >
+              <Factory className="h-4 w-4" />
+              Fabrication
+            </NavLink>
+            <NavLink
+              to="/plm"
+              className={({ isActive }) =>
+                cn(
+                  "flex items-center gap-3 rounded-lg px-3 py-2 text-muted-foreground transition-all hover:text-primary",
+                  isActive && "bg-muted text-primary"
+                )
+              }
+            >
+              <Workflow className="h-4 w-4" />
+              GCVP
+            </NavLink>
+            <NavLink
+              to="/quality"
+              className={({ isActive }) =>
+                cn(
+                  "flex items-center gap-3 rounded-lg px-3 py-2 text-muted-foreground transition-all hover:text-primary",
+                  isActive && "bg-muted text-primary"
+                )
+              }
+            >
+              <ShieldCheck className="h-4 w-4" />
+              Qualité
+            </NavLink>
+
 
             <h3 className="mt-4 px-3 text-xs font-semibold text-muted-foreground uppercase tracking-wider">
               Site Web
