@@ -1,7 +1,7 @@
 
 import { NavLink } from "react-router-dom";
 import { cn } from "@/lib/utils";
-import { LayoutDashboard, Users, Package, Clock, File, FileText, Cog, Mail, MessageSquare, Megaphone, ArrowRightLeft, Boxes, Factory, ShieldCheck, ShoppingCart, Workflow, Wrench } from "lucide-react";
+import { LayoutDashboard, Users, Package, Clock, File, FileText, Cog, Mail, MessageSquare, Megaphone, ArrowRightLeft, Boxes, Factory, ShieldCheck, ShoppingCart, Workflow, Wrench, Globe, Store, MessagesSquare, Newspaper, GraduationCap } from "lucide-react";
 
 export function Sidebar() {
   return (
@@ -232,7 +232,66 @@ export function Sidebar() {
             <h3 className="mt-4 px-3 text-xs font-semibold text-muted-foreground uppercase tracking-wider">
               Site Web
             </h3>
-            {/* Future links here */}
+            <NavLink
+              to="/website"
+              className={({ isActive }) =>
+                cn(
+                  "flex items-center gap-3 rounded-lg px-3 py-2 text-muted-foreground transition-all hover:text-primary",
+                  isActive && "bg-muted text-primary"
+                )
+              }
+            >
+              <Globe className="h-4 w-4" />
+              Web site
+            </NavLink>
+            <NavLink
+              to="/ecommerce"
+              className={({ isActive }) =>
+                cn(
+                  "flex items-center gap-3 rounded-lg px-3 py-2 text-muted-foreground transition-all hover:text-primary",
+                  isActive && "bg-muted text-primary"
+                )
+              }
+            >
+              <Store className="h-4 w-4" />
+              E-commerce
+            </NavLink>
+            <NavLink
+              to="/forum"
+              className={({ isActive }) =>
+                cn(
+                  "flex items-center gap-3 rounded-lg px-3 py-2 text-muted-foreground transition-all hover:text-primary",
+                  isActive && "bg-muted text-primary"
+                )
+              }
+            >
+              <MessagesSquare className="h-4 w-4" />
+              Forum
+            </NavLink>
+            <NavLink
+              to="/blog"
+              className={({ isActive }) =>
+                cn(
+                  "flex items-center gap-3 rounded-lg px-3 py-2 text-muted-foreground transition-all hover:text-primary",
+                  isActive && "bg-muted text-primary"
+                )
+              }
+            >
+              <Newspaper className="h-4 w-4" />
+              Blog
+            </NavLink>
+            <NavLink
+              to="/elearning"
+              className={({ isActive }) =>
+                cn(
+                  "flex items-center gap-3 rounded-lg px-3 py-2 text-muted-foreground transition-all hover:text-primary",
+                  isActive && "bg-muted text-primary"
+                )
+              }
+            >
+              <GraduationCap className="h-4 w-4" />
+              E-learning
+            </NavLink>
           </nav>
         </div>
         <div className="mt-auto border-t">

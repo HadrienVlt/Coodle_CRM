@@ -23,6 +23,11 @@ import MaintenancePage from "./pages/MaintenancePage";
 import ManufacturingPage from "./pages/ManufacturingPage";
 import PLMPage from "./pages/PLMPage";
 import QualityPage from "./pages/QualityPage";
+import WebsitePage from "./pages/WebsitePage";
+import EcommercePage from "./pages/EcommercePage";
+import ForumPage from "./pages/ForumPage";
+import BlogPage from "./pages/BlogPage";
+import ElearningPage from "./pages/ElearningPage";
 
 const queryClient = new QueryClient();
 
@@ -52,6 +57,11 @@ const App = () => (
             <Route path="/manufacturing" element={<ManufacturingPage />} />
             <Route path="/plm" element={<PLMPage />} />
             <Route path="/quality" element={<QualityPage />} />
+            <Route path="/website" element={<WebsitePage />} />
+            <Route path="/ecommerce" element={<EcommercePage />} />
+            <Route path="/forum" element={<ForumPage />} />
+            <Route path="/blog" element={<BlogPage />} />
+            <Route path="/elearning" element={<ElearningPage />} />
           </Route>
           <Route path="*" element={<NotFound />} />
         </Routes>
