@@ -163,22 +163,42 @@ export default function SettingsPage() {
             Import de données
           </CardTitle>
           <CardDescription>
-            Sélectionner le format souhaité.
+            Sélectionner le format et la source souhaités.
           </CardDescription>
         </CardHeader>
         <CardContent>
           <form>
-            <div className="grid w-full max-w-sm items-center gap-1.5">
-              <Select defaultValue="csv">
-                <SelectTrigger>
-                  <SelectValue placeholder="Sélectionnez un format" />
-                </SelectTrigger>
-                <SelectContent>
-                  <SelectItem value="csv">Fichiers CSV</SelectItem>
-                  <SelectItem value="excel">Fichiers Excel</SelectItem>
-                  <SelectItem value="sheets">Google Sheets</SelectItem>
-                </SelectContent>
-              </Select>
+            <div className="grid w-full max-w-sm items-center gap-4">
+              <div>
+                <label className="mb-1.5 block text-sm font-medium">
+                  Format
+                </label>
+                <Select defaultValue="csv">
+                  <SelectTrigger>
+                    <SelectValue placeholder="Sélectionnez un format" />
+                  </SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value="csv">Fichiers CSV</SelectItem>
+                    <SelectItem value="excel">Fichiers Excel</SelectItem>
+                    <SelectItem value="sheets">Google Sheets</SelectItem>
+                  </SelectContent>
+                </Select>
+              </div>
+              <div>
+                <label className="mb-1.5 block text-sm font-medium">
+                  Source
+                </label>
+                <Select>
+                  <SelectTrigger>
+                    <SelectValue placeholder="Sélectionnez une source" />
+                  </SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value="skyvia">Skyvia</SelectItem>
+                    <SelectItem value="aws">AWS</SelectItem>
+                    <SelectItem value="azure">Azure</SelectItem>
+                  </SelectContent>
+                </Select>
+              </div>
             </div>
           </form>
         </CardContent>
@@ -194,22 +214,42 @@ export default function SettingsPage() {
             Export de données
           </CardTitle>
           <CardDescription>
-            Sélectionner le format souhaité.
+            Sélectionner le format et la source souhaités.
           </CardDescription>
         </CardHeader>
         <CardContent>
           <form>
-            <div className="grid w-full max-w-sm items-center gap-1.5">
-              <Select defaultValue="csv">
-                <SelectTrigger>
-                  <SelectValue placeholder="Sélectionnez un format" />
-                </SelectTrigger>
-                <SelectContent>
-                  <SelectItem value="csv">Fichiers CSV</SelectItem>
-                  <SelectItem value="excel">Fichiers Excel</SelectItem>
-                  <SelectItem value="sheets">Google Sheets</SelectItem>
-                </SelectContent>
-              </Select>
+            <div className="grid w-full max-w-sm items-center gap-4">
+              <div>
+                <label className="mb-1.5 block text-sm font-medium">
+                  Format
+                </label>
+                <Select defaultValue="csv">
+                  <SelectTrigger>
+                    <SelectValue placeholder="Sélectionnez un format" />
+                  </SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value="csv">Fichiers CSV</SelectItem>
+                    <SelectItem value="excel">Fichiers Excel</SelectItem>
+                    <SelectItem value="sheets">Google Sheets</SelectItem>
+                  </SelectContent>
+                </Select>
+              </div>
+              <div>
+                <label className="mb-1.5 block text-sm font-medium">
+                  Source
+                </label>
+                <Select>
+                  <SelectTrigger>
+                    <SelectValue placeholder="Sélectionnez une source" />
+                  </SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value="skyvia">Skyvia</SelectItem>
+                    <SelectItem value="aws">AWS</SelectItem>
+                    <SelectItem value="azure">Azure</SelectItem>
+                  </SelectContent>
+                </Select>
+              </div>
             </div>
           </form>
         </CardContent>
