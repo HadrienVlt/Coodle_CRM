@@ -1,4 +1,3 @@
-
 import * as React from "react";
 import {
   Table,
@@ -36,10 +35,26 @@ import {
   AlertDialogHeader,
   AlertDialogTitle,
 } from "@/components/ui/alert-dialog";
+import {
+  Sheet,
+  SheetContent,
+  SheetDescription,
+  SheetFooter,
+  SheetHeader,
+  SheetTitle,
+  SheetTrigger,
+} from "@/components/ui/sheet";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Badge } from "@/components/ui/badge";
-import { FilePlus, MoreHorizontal, FilePen, Trash2 } from "lucide-react";
+import { FilePlus, MoreHorizontal, FilePen, Trash2, Filter } from "lucide-react";
 import { useToast } from "@/components/ui/use-toast";
 import { v4 as uuidv4 } from 'uuid';
 
@@ -81,6 +96,36 @@ export default function ExpenseReportsPage() {
   const [selectedExpenseReport, setSelectedExpenseReport] = React.useState<ExpenseReport | null>(null);
   const [expenseReportToDelete, setExpenseReportToDelete] = React.useState<ExpenseReport | null>(null);
 
+  const [isFilterOpen, setIsFilterOpen] = React.useState(false);
+  const [filters, setFilters] = React.useState<{ employeeName: string, status: ExpenseReport['status'] | '' }>({ employeeName: '', status: '' });
+  const [tempFilters, setTempFilters] = React.useState(filters);
+
+  React.useEffect(() => {
+    if (isFilterOpen) {
+      setTempFilters(filters);
+    }
+  }, [isFilterOpen, filters]);
+
+  const handleApplyFilters = () => {
+    setFilters(tempFilters);
+    setIsFilterOpen(false);
+  };
+
+  const handleResetFilters = () => {
+    const reset = { employeeName: '', status: '' as ExpenseReport['status'] | '' };
+    setFilters(reset);
+    setTempFilters(reset);
+    setIsFilterOpen(false);
+  };
+
+  const filteredExpenseReports = React.useMemo(() => {
+    return expenseReports.filter(report => {
+      const employeeMatch = filters.employeeName ? report.employeeName.toLowerCase().includes(filters.employeeName.toLowerCase()) : true;
+      const statusMatch = filters.status ? report.status === filters.status : true;
+      return employeeMatch && statusMatch;
+    });
+  }, [expenseReports, filters]);
+
   const handleCreateClick = () => {
     setSelectedExpenseReport(null);
     setIsFormOpen(true);
@@ -111,10 +156,64 @@ export default function ExpenseReportsPage() {
           <h1 className="text-2xl font-bold tracking-tight">Notes de frais</h1>
           <p className="text-muted-foreground mt-2">Gérez vos notes de frais ici.</p>
         </div>
-        <Button onClick={handleCreateClick}>
-          <FilePlus className="mr-2 h-4 w-4" />
-          Créer une note de frais
-        </Button>
+        <div className="flex items-center gap-2">
+          <Sheet open={isFilterOpen} onOpenChange={setIsFilterOpen}>
+            <SheetTrigger asChild>
+              <Button variant="outline">
+                <Filter className="mr-2 h-4 w-4" />
+                Filtres
+              </Button>
+            </SheetTrigger>
+            <SheetContent>
+              <SheetHeader>
+                <SheetTitle>Filtrer les notes de frais</SheetTitle>
+                <SheetDescription>
+                  Affinez votre recherche à l'aide des filtres ci-dessous.
+                </SheetDescription>
+              </SheetHeader>
+              <div className="grid gap-4 py-4">
+                <div className="grid grid-cols-4 items-center gap-4">
+                  <Label htmlFor="filter-employeeName" className="text-right">Employé</Label>
+                  <Input
+                    id="filter-employeeName"
+                    value={tempFilters.employeeName}
+                    onChange={(e) => setTempFilters(prev => ({ ...prev, employeeName: e.target.value }))}
+                    className="col-span-3"
+                    placeholder="Rechercher par nom..."
+                  />
+                </div>
+                <div className="grid grid-cols-4 items-center gap-4">
+                  <Label htmlFor="filter-status" className="text-right">Statut</Label>
+                   <Select
+                    value={tempFilters.status || 'all'}
+                    onValueChange={(value) => setTempFilters(prev => ({ ...prev, status: value === 'all' ? '' : value as ExpenseReport['status'] }))}
+                  >
+                    <SelectTrigger className="col-span-3">
+                      <SelectValue placeholder="Sélectionner un statut" />
+                    </SelectTrigger>
+                    <SelectContent>
+                      <SelectItem value="all">Tous les statuts</SelectItem>
+                      <SelectItem value="Brouillon">Brouillon</SelectItem>
+                      <SelectItem value="En attente">En attente</SelectItem>
+                      <SelectItem value="Approuvée">Approuvée</SelectItem>
+                      <SelectItem value="Rejetée">Rejetée</SelectItem>
+                    </SelectContent>
+                  </Select>
+                </div>
+              </div>
+              <SheetFooter>
+                <Button variant="outline" onClick={handleResetFilters}>
+                  Réinitialiser
+                </Button>
+                <Button onClick={handleApplyFilters}>Appliquer</Button>
+              </SheetFooter>
+            </SheetContent>
+          </Sheet>
+          <Button onClick={handleCreateClick}>
+            <FilePlus className="mr-2 h-4 w-4" />
+            Créer une note de frais
+          </Button>
+        </div>
       </div>
       
       <div className="border rounded-lg">
@@ -130,7 +229,7 @@ export default function ExpenseReportsPage() {
             </TableRow>
           </TableHeader>
           <TableBody>
-            {expenseReports.map((report) => (
+            {filteredExpenseReports.map((report) => (
               <TableRow key={report.id}>
                 <TableCell className="font-medium">{report.employeeName}</TableCell>
                 <TableCell>{report.date}</TableCell>
