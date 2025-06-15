@@ -29,6 +29,11 @@ import ForumPage from "./pages/ForumPage";
 import BlogPage from "./pages/BlogPage";
 import ElearningPage from "./pages/ElearningPage";
 import SearchPage from "./pages/SearchPage";
+import InvoicingPage from "./pages/InvoicingPage";
+import AccountingPage from "./pages/AccountingPage";
+import ExpenseReportsPage from "./pages/ExpenseReportsPage";
+import SpreadsheetPage from "./pages/SpreadsheetPage";
+import SignaturePage from "./pages/SignaturePage";
 
 const queryClient = new QueryClient();
 
@@ -52,6 +57,11 @@ const App = () => (
             <Route path="/sms-marketing" element={<SmsMarketingPage />} />
             <Route path="/campaigns" element={<CampaignsPage />} />
             <Route path="/currency-converter" element={<CurrencyConverterPage />} />
+            <Route path="/accounting" element={<AccountingPage />} />
+            <Route path="/invoicing" element={<InvoicingPage />} />
+            <Route path="/expense-reports" element={<ExpenseReportsPage />} />
+            <Route path="/spreadsheet" element={<SpreadsheetPage />} />
+            <Route path="/signature" element={<SignaturePage />} />
             <Route path="/inventory" element={<InventoryPage />} />
             <Route path="/purchases" element={<PurchasesPage />} />
             <Route path="/maintenance" element={<MaintenancePage />} />

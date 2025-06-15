@@ -33,7 +33,7 @@ export function SidebarContent() {
             Tableau de bord
           </NavLink>
 
-          <Accordion type="multiple" className="w-full">
+          <Accordion type="multiple" className="w-full" defaultValue={['finance']}>
             <AccordionItem value="ressources-humaines" className="border-b-0">
               <AccordionTrigger className="py-2 text-xs font-semibold uppercase tracking-wider text-muted-foreground hover:no-underline">
                 Ressource humaine
