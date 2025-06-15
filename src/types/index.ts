@@ -1,4 +1,3 @@
-
 export type Page = {
   name: string;
   path: string;
@@ -27,4 +26,14 @@ export type User = {
   phone: string;
   role: string;
   gender: 'Homme' | 'Femme';
+};
+
+export type Invoice = {
+  id: string;
+  invoiceNumber: string;
+  customer: string;
+  date: string;
+  dueDate: string;
+  amount: number;
+  status: "Payée" | "En attente" | "En retard" | "Brouillon";
 };
