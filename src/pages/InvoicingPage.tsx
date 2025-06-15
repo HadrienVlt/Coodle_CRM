@@ -148,13 +148,13 @@ export default function InvoicingPage() {
                     <Label htmlFor="status-filter" className="text-right">Statut</Label>
                     <Select
                       value={filters.status}
-                      onValueChange={(value) => setFilters(prev => ({ ...prev, status: value }))}
+                      onValueChange={(value) => setFilters(prev => ({ ...prev, status: value === 'all' ? '' : value }))}
                     >
                       <SelectTrigger id="status-filter" className="col-span-3">
                         <SelectValue placeholder="Tous" />
                       </SelectTrigger>
                       <SelectContent>
-                        <SelectItem value="">Tous</SelectItem>
+                        <SelectItem value="all">Tous</SelectItem>
                         <SelectItem value="Payée">Payée</SelectItem>
                         <SelectItem value="En attente">En attente</SelectItem>
                         <SelectItem value="En retard">En retard</SelectItem>
