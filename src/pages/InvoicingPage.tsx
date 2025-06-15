@@ -1,4 +1,3 @@
-
 import * as React from "react";
 import {
   Table,
@@ -39,7 +38,15 @@ import {
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Badge } from "@/components/ui/badge";
-import { FilePlus, MoreHorizontal, FilePen, Trash2 } from "lucide-react";
+import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
+import { FilePlus, MoreHorizontal, FilePen, Trash2, Filter } from "lucide-react";
 import type { Invoice } from "@/types";
 import { useToast } from "@/components/ui/use-toast";
 import { v4 as uuidv4 } from 'uuid';
@@ -72,6 +79,7 @@ export default function InvoicingPage() {
   const [isAlertOpen, setIsAlertOpen] = React.useState(false);
   const [selectedInvoice, setSelectedInvoice] = React.useState<Invoice | null>(null);
   const [invoiceToDelete, setInvoiceToDelete] = React.useState<Invoice | null>(null);
+  const [filters, setFilters] = React.useState({ customer: '', status: '' });
   
   const handleCreateClick = () => {
     setSelectedInvoice(null);
@@ -96,6 +104,12 @@ export default function InvoicingPage() {
     }
   };
 
+  const filteredInvoices = invoices.filter(invoice => {
+    const customerMatch = !filters.customer || invoice.customer.toLowerCase().includes(filters.customer.toLowerCase());
+    const statusMatch = !filters.status || invoice.status === filters.status;
+    return customerMatch && statusMatch;
+  });
+
   return (
     <div className="p-4 md:p-6">
       <div className="flex items-center justify-between mb-6">
@@ -103,10 +117,60 @@ export default function InvoicingPage() {
           <h1 className="text-2xl font-bold tracking-tight">Facturation</h1>
           <p className="text-muted-foreground mt-2">Gérez vos factures ici.</p>
         </div>
-        <Button onClick={handleCreateClick}>
-          <FilePlus className="mr-2 h-4 w-4" />
-          Créer une facture
-        </Button>
+        <div className="flex items-center gap-2">
+          <Popover>
+            <PopoverTrigger asChild>
+              <Button variant="outline">
+                <Filter className="mr-2 h-4 w-4" />
+                Filtrer
+              </Button>
+            </PopoverTrigger>
+            <PopoverContent className="w-80">
+              <div className="grid gap-4">
+                <div className="space-y-2">
+                  <h4 className="font-medium leading-none">Filtres</h4>
+                  <p className="text-sm text-muted-foreground">
+                    Affinez votre recherche de factures.
+                  </p>
+                </div>
+                <div className="grid gap-2">
+                  <div className="grid grid-cols-4 items-center gap-4">
+                    <Label htmlFor="customer-filter" className="text-right">Client</Label>
+                    <Input
+                      id="customer-filter"
+                      placeholder="Nom du client..."
+                      value={filters.customer}
+                      onChange={(e) => setFilters(prev => ({ ...prev, customer: e.target.value }))}
+                      className="col-span-3"
+                    />
+                  </div>
+                  <div className="grid grid-cols-4 items-center gap-4">
+                    <Label htmlFor="status-filter" className="text-right">Statut</Label>
+                    <Select
+                      value={filters.status}
+                      onValueChange={(value) => setFilters(prev => ({ ...prev, status: value }))}
+                    >
+                      <SelectTrigger id="status-filter" className="col-span-3">
+                        <SelectValue placeholder="Tous" />
+                      </SelectTrigger>
+                      <SelectContent>
+                        <SelectItem value="">Tous</SelectItem>
+                        <SelectItem value="Payée">Payée</SelectItem>
+                        <SelectItem value="En attente">En attente</SelectItem>
+                        <SelectItem value="En retard">En retard</SelectItem>
+                        <SelectItem value="Brouillon">Brouillon</SelectItem>
+                      </SelectContent>
+                    </Select>
+                  </div>
+                </div>
+              </div>
+            </PopoverContent>
+          </Popover>
+          <Button onClick={handleCreateClick}>
+            <FilePlus className="mr-2 h-4 w-4" />
+            Créer une facture
+          </Button>
+        </div>
       </div>
       
       <div className="border rounded-lg">
@@ -123,7 +187,7 @@ export default function InvoicingPage() {
             </TableRow>
           </TableHeader>
           <TableBody>
-            {invoices.map((invoice) => (
+            {filteredInvoices.map((invoice) => (
               <TableRow key={invoice.id}>
                 <TableCell className="font-medium">{invoice.invoiceNumber}</TableCell>
                 <TableCell>{invoice.customer}</TableCell>
