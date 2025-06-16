@@ -12,7 +12,7 @@ import {
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { useUserContactSync } from '@/hooks/useUserContactSync';
-import { Sync, Users, UserCheck, ArrowRight, ArrowLeft } from 'lucide-react';
+import { RefreshCw, Users, UserCheck, ArrowRight, ArrowLeft } from 'lucide-react';
 
 interface SyncUserContactDialogProps {
   trigger?: React.ReactNode;
@@ -43,7 +43,7 @@ export function SyncUserContactDialog({ trigger }: SyncUserContactDialogProps) {
       <DialogTrigger asChild>
         {trigger || (
           <Button variant="outline">
-            <Sync className="mr-2 h-4 w-4" />
+            <RefreshCw className="mr-2 h-4 w-4" />
             Synchroniser
           </Button>
         )}
@@ -51,7 +51,7 @@ export function SyncUserContactDialog({ trigger }: SyncUserContactDialogProps) {
       <DialogContent className="sm:max-w-[600px]">
         <DialogHeader>
           <DialogTitle className="flex items-center gap-2">
-            <Sync className="h-5 w-5" />
+            <RefreshCw className="h-5 w-5" />
             Synchronisation Utilisateurs ↔ Contacts
           </DialogTitle>
           <DialogDescription>
