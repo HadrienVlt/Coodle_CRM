@@ -10,6 +10,7 @@ import {
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { users } from "@/data/users";
 import { UsersTable } from "@/components/UsersTable";
+import { SyncUserContactDialog } from "@/components/sync/SyncUserContactDialog";
 
 export default function UsersPage() {
   const [genderFilter, setGenderFilter] = useState("all");
@@ -25,16 +26,19 @@ export default function UsersPage() {
         <h1 className="text-2xl font-bold tracking-tight">
           Gestion des utilisateurs
         </h1>
-        <Select value={genderFilter} onValueChange={setGenderFilter}>
-          <SelectTrigger className="w-[180px]">
-            <SelectValue placeholder="Filtrer par genre" />
-          </SelectTrigger>
-          <SelectContent>
-            <SelectItem value="all">Tous les genres</SelectItem>
-            <SelectItem value="Homme">Homme</SelectItem>
-            <SelectItem value="Femme">Femme</SelectItem>
-          </SelectContent>
-        </Select>
+        <div className="flex items-center gap-2">
+          <SyncUserContactDialog />
+          <Select value={genderFilter} onValueChange={setGenderFilter}>
+            <SelectTrigger className="w-[180px]">
+              <SelectValue placeholder="Filtrer par genre" />
+            </SelectTrigger>
+            <SelectContent>
+              <SelectItem value="all">Tous les genres</SelectItem>
+              <SelectItem value="Homme">Homme</SelectItem>
+              <SelectItem value="Femme">Femme</SelectItem>
+            </SelectContent>
+          </Select>
+        </div>
       </div>
       <Card className="mt-6">
         <CardHeader>
