@@ -7,7 +7,6 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Input } from "@/components/ui/input";
 import { Search } from "lucide-react";
 import { UsersTable } from "@/components/UsersTable";
@@ -17,18 +16,16 @@ import { useUsers } from "@/hooks/useUsers";
 
 export default function UsersPage() {
   const { data: users = [], isLoading, error } = useUsers();
-  const [genderFilter, setGenderFilter] = useState("all");
   const [searchQuery, setSearchQuery] = useState("");
 
   const filteredUsers = users.filter(user => {
-    const matchesGender = genderFilter === "all" || user.gender === genderFilter;
     const matchesSearch = searchQuery === "" || 
       user.firstName.toLowerCase().includes(searchQuery.toLowerCase()) ||
       user.lastName.toLowerCase().includes(searchQuery.toLowerCase()) ||
       user.email.toLowerCase().includes(searchQuery.toLowerCase()) ||
       user.role.toLowerCase().includes(searchQuery.toLowerCase());
     
-    return matchesGender && matchesSearch;
+    return matchesSearch;
   });
 
   if (error) {
@@ -61,16 +58,6 @@ export default function UsersPage() {
             className="pl-8"
           />
         </div>
-        <Select value={genderFilter} onValueChange={setGenderFilter}>
-          <SelectTrigger className="w-[180px]">
-            <SelectValue placeholder="Filtrer par genre" />
-          </SelectTrigger>
-          <SelectContent>
-            <SelectItem value="all">Tous les genres</SelectItem>
-            <SelectItem value="Homme">Homme</SelectItem>
-            <SelectItem value="Femme">Femme</SelectItem>
-          </SelectContent>
-        </Select>
       </div>
 
       <Card className="mt-6">
