@@ -1,6 +1,7 @@
 
 import { Outlet, useNavigate } from "react-router-dom";
 import { Sidebar } from "./Sidebar";
+import { SecondarySidebar } from "./SecondarySidebar";
 import { UserNav } from "./UserNav";
 import { Input } from "@/components/ui/input";
 import { Search } from "lucide-react";
@@ -20,7 +21,8 @@ export default function Layout() {
   return (
     <div className="min-h-screen w-full">
       <Sidebar />
-      <div className="flex flex-col md:pl-[220px] lg:pl-[280px]">
+      <SecondarySidebar />
+      <div className="flex flex-col md:pl-[420px] lg:pl-[480px]">
         <header className="flex h-14 items-center gap-4 border-b bg-muted/40 px-4 lg:h-[60px] lg:px-6">
           <div className="w-full flex-1">
             <form onSubmit={handleSearchSubmit}>
