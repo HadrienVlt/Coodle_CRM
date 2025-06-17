@@ -101,7 +101,7 @@ export function SecondarySidebar() {
   const sectionItems = menuSections[currentSection as keyof typeof menuSections];
 
   return (
-    <div className="hidden md:block fixed top-0 left-[220px] lg:left-[280px] z-5 h-screen w-[200px] border-r bg-background">
+    <div className="hidden lg:block fixed top-0 left-[220px] xl:left-[280px] z-5 h-screen w-[200px] border-r bg-background">
       <div className="flex h-full max-h-screen flex-col gap-2">
         <div className="flex h-14 items-center border-b px-4 lg:h-[60px] lg:px-6">
           <span className="text-sm font-semibold text-muted-foreground uppercase tracking-wider">
