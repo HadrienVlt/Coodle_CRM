@@ -14,13 +14,9 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { UserPlus } from 'lucide-react';
-import { User } from '@/types';
+import { useCreateUser } from '@/hooks/useUsers';
 
-interface CreateUserDialogProps {
-  onUserCreated: (user: User) => void;
-}
-
-export function CreateUserDialog({ onUserCreated }: CreateUserDialogProps) {
+export function CreateUserDialog() {
   const [isOpen, setIsOpen] = useState(false);
   const [formData, setFormData] = useState({
     firstName: '',
@@ -31,6 +27,8 @@ export function CreateUserDialog({ onUserCreated }: CreateUserDialogProps) {
     gender: '' as 'Homme' | 'Femme' | '',
   });
 
+  const createUser = useCreateUser();
+
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     
@@ -38,8 +36,7 @@ export function CreateUserDialog({ onUserCreated }: CreateUserDialogProps) {
       return;
     }
 
-    const newUser: User = {
-      id: Date.now().toString(),
+    const userData = {
       firstName: formData.firstName,
       lastName: formData.lastName,
       email: formData.email,
@@ -49,15 +46,18 @@ export function CreateUserDialog({ onUserCreated }: CreateUserDialogProps) {
       avatar: `https://i.pravatar.cc/40?u=${formData.email}`,
     };
 
-    onUserCreated(newUser);
-    setIsOpen(false);
-    setFormData({
-      firstName: '',
-      lastName: '',
-      email: '',
-      phone: '',
-      role: '',
-      gender: '',
+    createUser.mutate(userData, {
+      onSuccess: () => {
+        setIsOpen(false);
+        setFormData({
+          firstName: '',
+          lastName: '',
+          email: '',
+          phone: '',
+          role: '',
+          gender: '',
+        });
+      }
     });
   };
 
@@ -147,8 +147,8 @@ export function CreateUserDialog({ onUserCreated }: CreateUserDialogProps) {
             <Button type="button" variant="outline" onClick={() => setIsOpen(false)}>
               Annuler
             </Button>
-            <Button type="submit">
-              Créer l'utilisateur
+            <Button type="submit" disabled={createUser.isPending}>
+              {createUser.isPending ? 'Création...' : 'Créer l\'utilisateur'}
             </Button>
           </DialogFooter>
         </form>

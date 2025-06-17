@@ -10,20 +10,15 @@ import {
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Input } from "@/components/ui/input";
 import { Search } from "lucide-react";
-import { users as initialUsers } from "@/data/users";
 import { UsersTable } from "@/components/UsersTable";
 import { SyncUserContactDialog } from "@/components/sync/SyncUserContactDialog";
 import { CreateUserDialog } from "@/components/users/CreateUserDialog";
-import { User } from "@/types";
+import { useUsers } from "@/hooks/useUsers";
 
 export default function UsersPage() {
-  const [users, setUsers] = useState(initialUsers);
+  const { data: users = [], isLoading, error } = useUsers();
   const [genderFilter, setGenderFilter] = useState("all");
   const [searchQuery, setSearchQuery] = useState("");
-
-  const handleUserCreated = (newUser: User) => {
-    setUsers(prev => [...prev, newUser]);
-  };
 
   const filteredUsers = users.filter(user => {
     const matchesGender = genderFilter === "all" || user.gender === genderFilter;
@@ -36,6 +31,14 @@ export default function UsersPage() {
     return matchesGender && matchesSearch;
   });
 
+  if (error) {
+    return (
+      <div className="flex items-center justify-center h-64">
+        <p className="text-destructive">Erreur lors du chargement des utilisateurs</p>
+      </div>
+    );
+  }
+
   return (
     <div>
       <div className="flex items-center justify-between">
@@ -44,7 +47,7 @@ export default function UsersPage() {
         </h1>
         <div className="flex items-center gap-2">
           <SyncUserContactDialog />
-          <CreateUserDialog onUserCreated={handleUserCreated} />
+          <CreateUserDialog />
         </div>
       </div>
 
@@ -78,7 +81,13 @@ export default function UsersPage() {
           </CardDescription>
         </CardHeader>
         <CardContent>
-          <UsersTable users={filteredUsers} />
+          {isLoading ? (
+            <div className="flex items-center justify-center h-32">
+              <p>Chargement des utilisateurs...</p>
+            </div>
+          ) : (
+            <UsersTable users={filteredUsers} />
+          )}
         </CardContent>
       </Card>
     </div>

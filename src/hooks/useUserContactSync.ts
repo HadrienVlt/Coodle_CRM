@@ -1,10 +1,8 @@
 
 import { useState, useCallback } from 'react';
-import { User } from '@/types';
-import { Contact } from '@/types';
-import { users } from '@/data/users';
-import { contacts } from '@/data/contacts';
+import { supabase } from '@/integrations/supabase/client';
 import { useToast } from '@/components/ui/use-toast';
+import { useQueryClient } from '@tanstack/react-query';
 
 interface SyncResult {
   success: boolean;
@@ -17,6 +15,7 @@ interface SyncResult {
 export function useUserContactSync() {
   const [isLoading, setIsLoading] = useState(false);
   const { toast } = useToast();
+  const queryClient = useQueryClient();
 
   const syncUsersToContacts = useCallback(async (): Promise<SyncResult> => {
     setIsLoading(true);
@@ -29,42 +28,69 @@ export function useUserContactSync() {
     };
 
     try {
-      const existingContacts = [...contacts];
-      
+      // Récupérer tous les utilisateurs
+      const { data: users, error: usersError } = await supabase
+        .from('users')
+        .select('*');
+
+      if (usersError) throw usersError;
+
+      // Récupérer tous les contacts existants
+      const { data: existingContacts, error: contactsError } = await supabase
+        .from('contacts')
+        .select('*');
+
+      if (contactsError) throw contactsError;
+
       for (const user of users) {
-        // Chercher un contact existant avec le même email
-        const existingContact = existingContacts.find(
+        const existingContact = existingContacts?.find(
           contact => contact.email.toLowerCase() === user.email.toLowerCase()
         );
 
         if (existingContact) {
-          // Mettre à jour le contact existant avec les données utilisateur
-          existingContact.firstName = user.firstName;
-          existingContact.lastName = user.lastName;
-          existingContact.phone = user.phone;
-          existingContact.gender = user.gender;
-          existingContact.company = existingContact.company || user.role;
-          result.updated++;
+          // Mettre à jour le contact existant
+          const { error } = await supabase
+            .from('contacts')
+            .update({
+              first_name: user.first_name,
+              last_name: user.last_name,
+              phone: user.phone,
+              gender: user.gender,
+              company: existingContact.company || user.role,
+            })
+            .eq('id', existingContact.id);
+
+          if (error) {
+            result.errors.push(`Erreur mise à jour contact ${user.email}: ${error.message}`);
+          } else {
+            result.updated++;
+          }
         } else {
-          // Créer un nouveau contact basé sur l'utilisateur
-          const newContact: Contact = {
-            id: `sync-${user.id}`,
-            firstName: user.firstName,
-            lastName: user.lastName,
-            phone: user.phone,
-            avatar: user.avatar,
-            email: user.email,
-            company: user.role,
-            status: 'active',
-            gender: user.gender
-          };
-          existingContacts.push(newContact);
-          result.created++;
+          // Créer un nouveau contact
+          const { error } = await supabase
+            .from('contacts')
+            .insert({
+              first_name: user.first_name,
+              last_name: user.last_name,
+              phone: user.phone,
+              avatar: user.avatar,
+              email: user.email,
+              company: user.role,
+              status: 'active',
+              gender: user.gender
+            });
+
+          if (error) {
+            result.errors.push(`Erreur création contact ${user.email}: ${error.message}`);
+          } else {
+            result.created++;
+          }
         }
         result.matched++;
       }
 
-      result.success = true;
+      queryClient.invalidateQueries({ queryKey: ['contacts'] });
+      result.success = result.errors.length === 0;
       return result;
     } catch (error) {
       result.errors.push(error instanceof Error ? error.message : 'Erreur inconnue');
@@ -72,7 +98,7 @@ export function useUserContactSync() {
     } finally {
       setIsLoading(false);
     }
-  }, []);
+  }, [queryClient]);
 
   const syncContactsToUsers = useCallback(async (): Promise<SyncResult> => {
     setIsLoading(true);
@@ -85,40 +111,67 @@ export function useUserContactSync() {
     };
 
     try {
-      const existingUsers = [...users];
-      
+      // Récupérer tous les contacts
+      const { data: contacts, error: contactsError } = await supabase
+        .from('contacts')
+        .select('*');
+
+      if (contactsError) throw contactsError;
+
+      // Récupérer tous les utilisateurs existants
+      const { data: existingUsers, error: usersError } = await supabase
+        .from('users')
+        .select('*');
+
+      if (usersError) throw usersError;
+
       for (const contact of contacts) {
-        // Chercher un utilisateur existant avec le même email
-        const existingUser = existingUsers.find(
+        const existingUser = existingUsers?.find(
           user => user.email.toLowerCase() === contact.email.toLowerCase()
         );
 
         if (existingUser) {
-          // Mettre à jour l'utilisateur existant avec les données contact
-          existingUser.firstName = contact.firstName;
-          existingUser.lastName = contact.lastName;
-          existingUser.phone = contact.phone;
-          existingUser.gender = contact.gender;
-          result.updated++;
+          // Mettre à jour l'utilisateur existant
+          const { error } = await supabase
+            .from('users')
+            .update({
+              first_name: contact.first_name,
+              last_name: contact.last_name,
+              phone: contact.phone,
+              gender: contact.gender,
+            })
+            .eq('id', existingUser.id);
+
+          if (error) {
+            result.errors.push(`Erreur mise à jour utilisateur ${contact.email}: ${error.message}`);
+          } else {
+            result.updated++;
+          }
         } else {
-          // Créer un nouvel utilisateur basé sur le contact
-          const newUser: User = {
-            id: `sync-${contact.id}`,
-            firstName: contact.firstName,
-            lastName: contact.lastName,
-            avatar: contact.avatar,
-            email: contact.email,
-            phone: contact.phone,
-            role: contact.company || 'Contact',
-            gender: contact.gender
-          };
-          existingUsers.push(newUser);
-          result.created++;
+          // Créer un nouvel utilisateur
+          const { error } = await supabase
+            .from('users')
+            .insert({
+              first_name: contact.first_name,
+              last_name: contact.last_name,
+              avatar: contact.avatar,
+              email: contact.email,
+              phone: contact.phone,
+              role: contact.company || 'Contact',
+              gender: contact.gender
+            });
+
+          if (error) {
+            result.errors.push(`Erreur création utilisateur ${contact.email}: ${error.message}`);
+          } else {
+            result.created++;
+          }
         }
         result.matched++;
       }
 
-      result.success = true;
+      queryClient.invalidateQueries({ queryKey: ['users'] });
+      result.success = result.errors.length === 0;
       return result;
     } catch (error) {
       result.errors.push(error instanceof Error ? error.message : 'Erreur inconnue');
@@ -126,7 +179,7 @@ export function useUserContactSync() {
     } finally {
       setIsLoading(false);
     }
-  }, []);
+  }, [queryClient]);
 
   const showSyncResult = useCallback((result: SyncResult, direction: 'users-to-contacts' | 'contacts-to-users') => {
     const directionText = direction === 'users-to-contacts' 
