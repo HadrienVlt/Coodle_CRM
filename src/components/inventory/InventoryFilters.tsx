@@ -52,13 +52,13 @@ export const InventoryFilters: React.FC<InventoryFiltersProps> = ({
 
       <Select
         value={filters.category}
-        onValueChange={(value) => onFiltersChange({ ...filters, category: value })}
+        onValueChange={(value) => onFiltersChange({ ...filters, category: value === 'all' ? '' : value })}
       >
         <SelectTrigger className="w-[180px]">
           <SelectValue placeholder="Catégorie" />
         </SelectTrigger>
         <SelectContent>
-          <SelectItem value="">Toutes les catégories</SelectItem>
+          <SelectItem value="all">Toutes les catégories</SelectItem>
           {categories.map((category) => (
             <SelectItem key={category} value={category}>
               {category}
@@ -69,13 +69,13 @@ export const InventoryFilters: React.FC<InventoryFiltersProps> = ({
 
       <Select
         value={filters.status}
-        onValueChange={(value) => onFiltersChange({ ...filters, status: value })}
+        onValueChange={(value) => onFiltersChange({ ...filters, status: value === 'all' ? '' : value })}
       >
         <SelectTrigger className="w-[150px]">
           <SelectValue placeholder="Statut" />
         </SelectTrigger>
         <SelectContent>
-          <SelectItem value="">Tous les statuts</SelectItem>
+          <SelectItem value="all">Tous les statuts</SelectItem>
           <SelectItem value="in_stock">En stock</SelectItem>
           <SelectItem value="low_stock">Stock faible</SelectItem>
           <SelectItem value="out_of_stock">Rupture</SelectItem>
@@ -84,13 +84,13 @@ export const InventoryFilters: React.FC<InventoryFiltersProps> = ({
 
       <Select
         value={filters.location}
-        onValueChange={(value) => onFiltersChange({ ...filters, location: value })}
+        onValueChange={(value) => onFiltersChange({ ...filters, location: value === 'all' ? '' : value })}
       >
         <SelectTrigger className="w-[180px]">
           <SelectValue placeholder="Emplacement" />
         </SelectTrigger>
         <SelectContent>
-          <SelectItem value="">Tous les emplacements</SelectItem>
+          <SelectItem value="all">Tous les emplacements</SelectItem>
           {locations.map((location) => (
             <SelectItem key={location} value={location}>
               {location}
