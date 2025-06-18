@@ -19,13 +19,19 @@ export const SignatureCanvas = () => {
       width: 800,
       height: 400,
       backgroundColor: '#ffffff',
-      isDrawingMode: true,
     });
 
-    canvas.freeDrawingBrush.color = brushColor;
-    canvas.freeDrawingBrush.width = brushWidth;
+    // Initialize drawing mode and brush settings
+    canvas.isDrawingMode = true;
+    
+    // Initialize the freeDrawingBrush right after canvas creation
+    if (canvas.freeDrawingBrush) {
+      canvas.freeDrawingBrush.color = brushColor;
+      canvas.freeDrawingBrush.width = brushWidth;
+    }
 
     setFabricCanvas(canvas);
+    toast.success('Canvas prêt ! Commencez à dessiner !');
 
     return () => {
       canvas.dispose();
@@ -33,7 +39,7 @@ export const SignatureCanvas = () => {
   }, []);
 
   useEffect(() => {
-    if (fabricCanvas) {
+    if (fabricCanvas && fabricCanvas.freeDrawingBrush) {
       fabricCanvas.freeDrawingBrush.color = brushColor;
       fabricCanvas.freeDrawingBrush.width = brushWidth;
     }
@@ -53,6 +59,7 @@ export const SignatureCanvas = () => {
     const dataURL = fabricCanvas.toDataURL({
       format: 'png',
       quality: 1,
+      multiplier: 1,
     });
     
     const link = document.createElement('a');
