@@ -101,10 +101,10 @@ export function SecondarySidebar() {
   const sectionItems = menuSections[currentSection as keyof typeof menuSections];
 
   return (
-    <div className="hidden lg:block fixed top-0 left-[220px] xl:left-[280px] z-5 h-screen w-[200px] border-r bg-background">
+    <div className="hidden lg:block fixed top-0 left-[220px] xl:left-[280px] z-5 h-screen w-[200px] border-r bg-background transition-all duration-300 hover:shadow-lg">
       <div className="flex h-full max-h-screen flex-col gap-2">
-        <div className="flex h-14 items-center border-b px-4 lg:h-[60px] lg:px-6">
-          <span className="text-sm font-semibold text-muted-foreground uppercase tracking-wider">
+        <div className="flex h-14 items-center border-b px-4 lg:h-[60px] lg:px-6 transition-all duration-300 hover:bg-muted/30">
+          <span className="text-sm font-semibold text-muted-foreground uppercase tracking-wider transition-all duration-300 hover:text-primary hover:scale-105">
             {currentSection.replace('-', ' ')}
           </span>
         </div>
@@ -116,13 +116,13 @@ export function SecondarySidebar() {
                 to={item.to}
                 className={({ isActive }) =>
                   cn(
-                    "flex items-center gap-3 rounded-lg px-3 py-2 text-muted-foreground transition-all hover:text-primary",
-                    isActive && "bg-muted text-primary"
+                    "flex items-center gap-3 rounded-lg px-3 py-2 text-muted-foreground transition-all duration-300 hover:text-primary hover:bg-muted/50 hover:scale-105 hover:shadow-sm hover:translate-x-1 group",
+                    isActive && "bg-muted text-primary shadow-sm scale-105"
                   )
                 }
               >
-                <item.icon className="h-4 w-4" />
-                {item.label}
+                <item.icon className="h-4 w-4 transition-all duration-300 group-hover:scale-110 group-hover:rotate-6" />
+                <span className="transition-all duration-300 group-hover:font-medium">{item.label}</span>
               </NavLink>
             ))}
           </nav>

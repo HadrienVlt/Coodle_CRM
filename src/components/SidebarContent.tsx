@@ -16,10 +16,10 @@ const mainSections = [
 export function SidebarContent() {
   return (
     <div className="flex h-full max-h-screen flex-col gap-2">
-      <div className="flex h-14 items-center border-b px-4 lg:h-[60px] lg:px-6">
-        <NavLink to="/" className="flex items-center gap-2 font-semibold">
-          <Package className="h-6 w-6" />
-          <span className="">Coodle</span>
+      <div className="flex h-14 items-center border-b px-4 lg:h-[60px] lg:px-6 transition-all duration-300 hover:bg-muted/30">
+        <NavLink to="/" className="flex items-center gap-2 font-semibold group">
+          <Package className="h-6 w-6 transition-all duration-300 group-hover:scale-110 group-hover:rotate-12" />
+          <span className="transition-all duration-300 group-hover:text-primary">Coodle</span>
         </NavLink>
       </div>
       <div className="flex-1 overflow-auto">
@@ -30,30 +30,30 @@ export function SidebarContent() {
               to={section.to}
               className={({ isActive }) =>
                 cn(
-                  "flex items-center gap-3 rounded-lg px-3 py-2 text-muted-foreground transition-all hover:text-primary",
-                  isActive && "bg-muted text-primary"
+                  "flex items-center gap-3 rounded-lg px-3 py-2 text-muted-foreground transition-all duration-300 hover:text-primary hover:bg-muted/50 hover:scale-105 hover:shadow-sm group",
+                  isActive && "bg-muted text-primary shadow-sm"
                 )
               }
             >
-              <section.icon className="h-4 w-4" />
-              {section.label}
+              <section.icon className="h-4 w-4 transition-all duration-300 group-hover:scale-110" />
+              <span className="transition-all duration-300 group-hover:translate-x-1">{section.label}</span>
             </NavLink>
           ))}
         </nav>
       </div>
-      <div className="mt-auto border-t">
+      <div className="mt-auto border-t transition-all duration-300 hover:bg-muted/30">
         <nav className="grid items-start px-2 py-4 text-sm font-medium lg:px-4">
           <NavLink
             to="/settings"
             className={({ isActive }) =>
               cn(
-                "flex items-center gap-3 rounded-lg px-3 py-2 text-muted-foreground transition-all hover:text-primary",
-                isActive && "bg-muted text-primary"
+                "flex items-center gap-3 rounded-lg px-3 py-2 text-muted-foreground transition-all duration-300 hover:text-primary hover:bg-muted/50 hover:scale-105 hover:shadow-sm group",
+                isActive && "bg-muted text-primary shadow-sm"
               )
             }
           >
-            <Cog className="h-4 w-4" />
-            Paramètres
+            <Cog className="h-4 w-4 transition-all duration-300 group-hover:scale-110 group-hover:rotate-90" />
+            <span className="transition-all duration-300 group-hover:translate-x-1">Paramètres</span>
           </NavLink>
         </nav>
       </div>
