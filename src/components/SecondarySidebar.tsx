@@ -27,6 +27,7 @@ import {
   GraduationCap,
   Cog
 } from "lucide-react";
+import { useState, useEffect } from "react";
 
 const menuSections = {
   'ressources-humaines': [
@@ -93,18 +94,27 @@ function getCurrentSection(pathname: string) {
 export function SecondarySidebar() {
   const location = useLocation();
   const currentSection = getCurrentSection(location.pathname);
+  const [isVisible, setIsVisible] = useState(false);
   
-  if (!currentSection) {
+  useEffect(() => {
+    setIsVisible(!!currentSection);
+  }, [currentSection]);
+
+  if (!currentSection || !isVisible) {
     return null;
   }
 
   const sectionItems = menuSections[currentSection as keyof typeof menuSections];
 
   return (
-    <div className="hidden lg:block fixed top-0 left-0 z-40 h-screen w-[40px] transition-all duration-300 hover:w-[200px] hover:left-0 border-r bg-background hover:shadow-lg group translate-x-[-100%] hover:translate-x-0">
+    <div 
+      className="fixed top-0 left-[60px] z-40 h-screen w-[200px] border-r bg-background shadow-lg transition-all duration-300 hover:shadow-xl group"
+      onMouseEnter={() => setIsVisible(true)}
+      onMouseLeave={() => setIsVisible(false)}
+    >
       <div className="flex h-full max-h-screen flex-col gap-2">
         <div className="flex h-14 items-center border-b px-4 lg:h-[60px] lg:px-6 transition-all duration-300 hover:bg-muted/30">
-          <span className="text-sm font-semibold text-muted-foreground uppercase tracking-wider transition-all duration-300 hover:text-primary hover:scale-105 opacity-0 group-hover:opacity-100 whitespace-nowrap overflow-hidden">
+          <span className="text-sm font-semibold text-muted-foreground uppercase tracking-wider transition-all duration-300 hover:text-primary hover:scale-105">
             {currentSection.replace('-', ' ')}
           </span>
         </div>
@@ -122,7 +132,7 @@ export function SecondarySidebar() {
                 }
               >
                 <item.icon className="h-4 w-4 transition-all duration-300 group-hover/item:scale-110 group-hover/item:rotate-6 flex-shrink-0" />
-                <span className="transition-all duration-300 group-hover/item:font-medium opacity-0 group-hover:opacity-100 whitespace-nowrap overflow-hidden">{item.label}</span>
+                <span className="transition-all duration-300 group-hover/item:font-medium">{item.label}</span>
               </NavLink>
             ))}
           </nav>
