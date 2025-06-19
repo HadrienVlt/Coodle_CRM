@@ -22,7 +22,7 @@ export default function Layout() {
     <div className="min-h-screen w-full">
       <Sidebar />
       <SecondarySidebar />
-      <div className="flex flex-col lg:pl-[480px] md:pl-[420px]">
+      <div className="flex flex-col lg:pl-[100px] md:pl-[100px] transition-all duration-300">
         <header className="flex h-14 items-center gap-4 border-b bg-muted/40 px-4 lg:h-[60px] lg:px-6">
           <div className="w-full flex-1">
             <form onSubmit={handleSearchSubmit}>

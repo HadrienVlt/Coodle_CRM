@@ -101,14 +101,14 @@ export function SecondarySidebar() {
   const sectionItems = menuSections[currentSection as keyof typeof menuSections];
 
   return (
-    <div className="hidden lg:block fixed top-0 left-[220px] xl:left-[280px] z-5 h-screen w-[200px] border-r bg-background transition-all duration-300 hover:shadow-lg">
+    <div className="hidden lg:block fixed top-0 left-[60px] xl:left-[60px] z-5 h-screen w-[40px] transition-all duration-300 hover:w-[200px] hover:left-[220px] xl:hover:left-[280px] border-r bg-background hover:shadow-lg group">
       <div className="flex h-full max-h-screen flex-col gap-2">
         <div className="flex h-14 items-center border-b px-4 lg:h-[60px] lg:px-6 transition-all duration-300 hover:bg-muted/30">
-          <span className="text-sm font-semibold text-muted-foreground uppercase tracking-wider transition-all duration-300 hover:text-primary hover:scale-105">
+          <span className="text-sm font-semibold text-muted-foreground uppercase tracking-wider transition-all duration-300 hover:text-primary hover:scale-105 opacity-0 group-hover:opacity-100 whitespace-nowrap overflow-hidden">
             {currentSection.replace('-', ' ')}
           </span>
         </div>
-        <div className="flex-1 overflow-auto">
+        <div className="flex-1 overflow-hidden">
           <nav className="grid items-start px-2 text-sm font-medium lg:px-4">
             {sectionItems.map((item) => (
               <NavLink
@@ -116,13 +116,13 @@ export function SecondarySidebar() {
                 to={item.to}
                 className={({ isActive }) =>
                   cn(
-                    "flex items-center gap-3 rounded-lg px-3 py-2 text-muted-foreground transition-all duration-300 hover:text-primary hover:bg-muted/50 hover:scale-105 hover:shadow-sm hover:translate-x-1 group",
+                    "flex items-center gap-3 rounded-lg px-3 py-2 text-muted-foreground transition-all duration-300 hover:text-primary hover:bg-muted/50 hover:scale-105 hover:shadow-sm hover:translate-x-1 group/item",
                     isActive && "bg-muted text-primary shadow-sm scale-105"
                   )
                 }
               >
-                <item.icon className="h-4 w-4 transition-all duration-300 group-hover:scale-110 group-hover:rotate-6" />
-                <span className="transition-all duration-300 group-hover:font-medium">{item.label}</span>
+                <item.icon className="h-4 w-4 transition-all duration-300 group-hover/item:scale-110 group-hover/item:rotate-6 flex-shrink-0" />
+                <span className="transition-all duration-300 group-hover/item:font-medium opacity-0 group-hover:opacity-100 whitespace-nowrap overflow-hidden">{item.label}</span>
               </NavLink>
             ))}
           </nav>
