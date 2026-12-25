@@ -4,12 +4,6 @@
 
 **URL**: https://lovable.dev/projects/5f937c3e-7e7e-4683-b32d-a68440c154ee
 
-**Use Lovable**
-
-Simply visit the [Lovable Project](https://lovable.dev/projects/5f937c3e-7e7e-4683-b32d-a68440c154ee) and start prompting.
-
-Changes made via Lovable will be committed automatically to this repo.
-
 **Use your preferred IDE**
 
 If you want to work locally using your own IDE, you can clone this repo and push changes. Pushed changes will also be reflected in Lovable.
@@ -41,3 +35,9 @@ This project is built with:
 - React
 - shadcn-ui
 - Tailwind CSS
+
+**Make With Lovable AI**
+
+Simply visit the [Lovable Project](https://lovable.dev/projects/5f937c3e-7e7e-4683-b32d-a68440c154ee) and start prompting.
+
+Changes made via Lovable will be committed automatically to this repo.
